@@ -1,0 +1,115 @@
+{
+  "name": "multi-agent-team-manager",
+  "version": "1.0.0",
+  "description": "OpenClaw skill for managing multi-agent collaborative work systems with intelligent task scheduling and communication coordination",
+  "main": "scripts/team-manager.js",
+  "keywords": [
+    "openclaw",
+    "skill",
+    "multi-agent",
+    "team",
+    "collaboration",
+    "management",
+    "scheduling",
+    "communication",
+    "coordination",
+    "automation"
+  ],
+  "author": "OpenClaw Community",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "chalk": "^4.1.2",
+    "eventemitter3": "^5.0.1",
+    "inquirer": "^8.2.6",
+    "jsonwebtoken": "^9.0.2",
+    "lodash": "^4.17.23",
+    "moment": "^2.30.1",
+    "ora": "^7.0.1",
+    "uuid": "^9.0.1",
+    "ws": "^8.14.2",
+    "yargs": "^17.7.2"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/openclaw/multi-agent-team-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/openclaw/multi-agent-team-manager/issues"
+  },
+  "homepage": "https://github.com/openclaw/multi-agent-team-manager#readme",
+  "scripts": {
+    "start": "node scripts/team-manager.js --help",
+    "test": "node tests/run-tests.js",
+    "setup": "node scripts/team-setup.js",
+    "example": "node examples/basic-team.js",
+    "monitor": "node scripts/progress-monitor.js --live"
+  },
+  "skill": {
+    "name": "multi-agent-team-manager",
+    "title": "Multi-Agent Team Manager",
+    "description": "Intelligent multi-agent collaborative work system with manager agent, task scheduling, and communication coordination",
+    "category": "management",
+    "tags": [
+      "team",
+      "collaboration",
+      "management",
+      "scheduling",
+      "automation"
+    ],
+    "permissions": [
+      "exec",
+      "read",
+      "write",
+      "process",
+      "message",
+      "sessions_spawn",
+      "subagents",
+      "sessions_send",
+      "sessions_list",
+      "sessions_history",
+      "web_fetch",
+      "web_search"
+    ],
+    "requirements": [
+      "OpenClaw with multi-agent support",
+      "Node.js >= 16.0.0",
+      "Sufficient system resources for multiple agents"
+    ],
+    "installation": {
+      "precheck": "scripts/team-setup.js --check",
+      "postinstall": "scripts/team-setup.js --configure"
+    },
+    "commands": {
+      "team-manager": "scripts/team-manager.js",
+      "team-monitor": "scripts/progress-monitor.js",
+      "team-communicator": "scripts/agent-communicator.js"
+    },
+    "config": {
+      "defaultTeamSize": 3,
+      "maxTeamSize": 10,
+      "taskTimeout": 3600000,
+      "communicationInterval": 5000,
+      "monitoringInterval": 10000,
+      "autoRecovery": true,
+      "loadBalancing": true
+    },
+    "examples": [
+      {
+        "name": "创建开发团队",
+        "command": "team-manager create --name \"开发团队\" --size 3 --roles \"前端,后端,测试\""
+      },
+      {
+        "name": "添加任务",
+        "command": "team-manager task add --title \"API开发\" --priority high --assignee backend"
+      },
+      {
+        "name": "监控进度",
+        "command": "team-monitor --team 开发团队 --live"
+      }
+    ]
+  }
+}
